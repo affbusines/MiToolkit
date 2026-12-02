@@ -1,57 +1,32 @@
 # MiToolkit
 
-> **Xiaomi Service Station** — USB-OTG দিয়ে host phone থেকে Xiaomi/Redmi/POCO flash, root, debloat এবং unlock করার Android app।
+**MiToolkit** is an Android toolkit for Xiaomi, Redmi, and POCO devices featuring a native HyperOS-inspired Miuix interface. It brings firmware discovery, ROM flashing, recovery flashing, device diagnostics, and Fastboot/ADB utilities together in one app.
 
-## Project Info
-- **Package:** `dev.mitoolkit.app`  
-- **Tech Stack:** Kotlin · Jetpack Compose · Miuix UI · Hilt · Room · DataStore · WorkManager
-- **Min SDK:** 26 (Android 8.0)
-- **PRD Version:** 0.0.01
+## Features
 
-## Phase Progress
-- [x] **Phase 0 — Foundation** (Step 0.1 ✅)
-- [ ] Phase 1 — Device Connection & Dashboard
-- [ ] Phase 2 — Firmware Finder
-- [ ] Phase 3 — Download Manager
-- [ ] Phase 4 — Extract Tools
-- [ ] Phase 5 — Bloatware Remover & Dialer
-- [ ] Phase 6 — Fastboot Flashing
-- [ ] Phase 7 — Recovery Flashing
-- [ ] Phase 8 — Root / Unroot
-- [ ] Phase 9 — Bootloader Unlock
-- [ ] Phase 10 — Hardening & Release
+- **Device Dashboard**
+  - Displays live Fastboot and ADB device details (codename, product, bootloader/unlock status, slot, Android version, and system properties) with clean fallback states when disconnected.
 
-## কীভাবে খুলবেন (AndroidIDE)
-1. AndroidIDE খুলুন
-2. **Open Project** → `/sdcard/XiaomiToolkit` সিলেক্ট করুন
-3. Gradle sync হতে দিন (প্রথমবার কিছুটা সময় লাগবে)
-4. Debug build run করুন
+- **Firmware Finder**
+  - Search by device marketing name, model number, or codename with live autocomplete suggestions.
+  - Fetches both the latest releases and full historical ROM archives (HyperOS & MIUI) across regions (Global, India, EEA, China, Indonesia, Russia, Taiwan, Turkey, and carrier/regional variants).
+  - Filter by ROM type (**Fastboot** / **Recovery**) and region, with automatic Xiaomi CDN mirror resolution and link verification before downloading.
 
-## ফোল্ডার স্ট্রাকচার
-```
-XiaomiToolkit/
-├── app/
-│   ├── build.gradle.kts
-│   └── src/main/kotlin/dev/mitoolkit/app/
-│       ├── MiToolkitApp.kt         ← Hilt Application
-│       ├── MainActivity.kt
-│       ├── AppEnums.kt             ← ThemeMode, AppMode
-│       ├── FileLoggingTree.kt      ← File log writer
-│       ├── data/local/preferences/ ← DataStore prefs
-│       ├── di/                     ← Hilt modules
-│       └── ui/
-│           ├── theme/AppTheme.kt   ← Light/Dark/AMOLED/Monet
-│           ├── navigation/         ← Screen routes + NavHost
-│           └── screens/
-│               ├── home/           ← 11-feature card grid
-│               ├── disclaimer/     ← First-run warning
-│               ├── settings/       ← Theme, Mode, Monet
-│               ├── logs/           ← Live log viewer
-│               ├── storage/        ← Storage manager
-│               └── placeholder/    ← "Coming Soon" screen
-├── gradle/
-│   ├── libs.versions.toml          ← Version catalog
-│   └── wrapper/
-├── build.gradle.kts
-└── settings.gradle.kts
-```
+- **ROM Flasher**
+  - Flash official Fastboot ROMs from an extracted folder (zero-copy direct directory access) or directly from `.zip` / `.tgz` archives with fast single-pass extraction.
+  - Automatic codename detection and validation from flash scripts (`flash_all.sh`, `flash_all_except_storage.sh`, etc.) with live progress and console output.
+
+- **Recovery Flasher**
+  - Select and flash custom `recovery.img` files directly via Fastboot.
+
+- **Fastboot Flasher**
+  - Flash individual partition images (`boot`, `init_boot`, `vendor_boot`, `dtbo`, `vbmeta`, and more) with partition selection and slot support.
+
+- **Bootloader Unlock**
+  - Guided bootloader status checks and unlock utilities.
+
+- **Command Console**
+  - Interactive ADB and Fastboot command execution with live output logs.
+
+- **Download Manager**
+  - Built-in background ROM downloader with progress tracking, speed/ETA display, and MD5 hash verification.
