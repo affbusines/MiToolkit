@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.MiToolkit" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
+    <!-- Splash screen theme -->
+    <style name="Theme.MiToolkit.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@android:color/black</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.MiToolkit</item>
+    </style>
+</resources>

@@ -1,0 +1,64 @@
+<resources>
+    <string name="app_name">MiToolkit</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Feature group names -->
+    <string name="feature_device_dashboard">Device Dashboard</string>
+    <string name="feature_firmware_finder">Firmware Finder</string>
+    <string name="feature_download_manager">Download Manager</string>
+    <string name="feature_extract_tools">Extract Tools</string>
+    <string name="feature_bloatware_remover">Bloatware Remover</string>
+    <string name="feature_fastboot_flash">ROM Flasher</string>
+    <string name="feature_recovery_flash">Recovery Flash</string>
+    <string name="feature_root_unroot">Root / Unroot</string>
+    <string name="feature_bootloader_unlock">Bootloader Unlock</string>
+    <string name="feature_command_console">Command Console</string>
+    <string name="feature_dialer_installer">HyperOS Dialer</string>
+
+    <!-- Feature descriptions -->
+    <string name="feature_device_dashboard_desc">View device info, specs and connection status</string>
+    <string name="feature_firmware_finder_desc">Find and download the right ROM for your device</string>
+    <string name="feature_download_manager_desc">Manage ROM downloads with pause and resume</string>
+    <string name="feature_extract_tools_desc">Extract ZIP, payload.bin and sparse images</string>
+    <string name="feature_bloatware_remover_desc">Remove or disable pre-installed apps safely</string>
+    <string name="feature_fastboot_flash_desc">Flash a stock Fastboot ROM with safety checks</string>
+    <string name="feature_recovery_flash_desc">Sideload or flash via custom recovery</string>
+    <string name="feature_root_unroot_desc">Guided Magisk / KernelSU rooting and unrooting</string>
+    <string name="feature_bootloader_unlock_desc">Walk through the Xiaomi unlock process</string>
+    <string name="feature_command_console_desc">Run ADB and Fastboot commands directly</string>
+    <string name="feature_dialer_installer_desc">Install HyperOS dialer on compatible devices</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_system">Follow System</string>
+    <string name="settings_theme_amoled">AMOLED Dark</string>
+    <string name="settings_mode">App Mode</string>
+    <string name="settings_mode_beginner">Beginner</string>
+    <string name="settings_mode_advanced">Advanced</string>
+    <string name="settings_monet">Monet color (wallpaper-based)</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_about">About MiToolkit</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_logs">Logs</string>
+    <string name="settings_storage">Storage Manager</string>
+
+    <!-- Disclaimer -->
+    <string name="disclaimer_title">⚠️ Important Warning</string>
+    <string name="disclaimer_body">MiToolkit allows you to flash, root and modify Xiaomi/Redmi/POCO phones.\n\nThis can permanently damage your device (brick), void your warranty and erase all your data.\n\nYou take full responsibility for every action. The developers are not liable for any damage.\n\nMiToolkit does NOT bypass Mi Account lock, FRP or any anti-theft protection.</string>
+    <string name="disclaimer_agree">I understand, proceed</string>
+
+    <!-- Common -->
+    <string name="coming_soon">Coming Soon</string>
+    <string name="connect_device">Connect Device</string>
+    <string name="no_device">No device connected</string>
+    <string name="export">Export</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="close">Close</string>
+    <string name="ok">OK</string>
+    <string name="copy">Copy</string>
+</resources>
