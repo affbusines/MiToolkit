@@ -9,6 +9,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import dagger.hilt.android.AndroidEntryPoint
+import dev.mitoolkit.app.data.adb.AdbSessionManager
 import dev.mitoolkit.app.data.local.preferences.AppPreferences
 import dev.mitoolkit.app.data.usb.UsbDeviceMonitor
 import dev.mitoolkit.app.ui.MiToolkitRoot
@@ -24,8 +25,16 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var usbDeviceMonitor: UsbDeviceMonitor
 
+    @Inject
+    lateinit var adbSessionManager: AdbSessionManager
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        usbDeviceMonitor.refreshDevices()
+    }
+
+    override fun onResume() {
+        super.onResume()
         usbDeviceMonitor.refreshDevices()
     }
 

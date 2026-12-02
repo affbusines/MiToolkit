@@ -90,6 +90,7 @@ class DeviceDashboardViewModel @Inject constructor(
         usbMonitor.refreshDevices()
         when (connectionState.value) {
             DeviceConnectionState.CONNECTED_ADB_AUTHORIZED -> loadDeviceInfo()
+            DeviceConnectionState.CONNECTED_ADB_UNAUTHORIZED -> connectAdb()
             DeviceConnectionState.FASTBOOT -> loadFastbootInfo()
             else -> Unit
         }

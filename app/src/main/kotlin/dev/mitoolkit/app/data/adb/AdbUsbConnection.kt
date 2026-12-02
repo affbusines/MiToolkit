@@ -30,7 +30,7 @@ class AdbUsbConnection private constructor(
         private const val ADB_SUBCLASS = 0x42
         private const val ADB_PROTOCOL = 0x01
         private const val IO_TIMEOUT_MS = 5_000
-        private const val AUTH_USER_PROMPT_TIMEOUT_MS = 45_000
+        private const val AUTH_USER_PROMPT_TIMEOUT_MS = 60_000
 
         fun open(usbManager: UsbManager, device: UsbDevice, keyManager: AdbKeyManager): AdbUsbConnection {
             val iface = findAdbInterface(device)
@@ -90,6 +90,7 @@ class AdbUsbConnection private constructor(
 
         var sentPublicKey = false
         var connectedBanner: String? = null
+        var stalePacketsSkipped = 0
         while (connectedBanner == null) {
             val timeout = if (sentPublicKey) AUTH_USER_PROMPT_TIMEOUT_MS else IO_TIMEOUT_MS
             val pkt = readPacket(timeout)
@@ -116,7 +117,7 @@ class AdbUsbConnection private constructor(
                                 payload = signature
                             )
                         )
-                        // If rejected, the next loop will receive another AUTH_TOKEN and send public key
+                        // If rejected, the next packet will be another AUTH_TOKEN and we send public key
                         val next = readPacket(IO_TIMEOUT_MS)
                         if (next.command == AdbProtocol.A_CNXN) {
                             isConnected = true
@@ -140,6 +141,13 @@ class AdbUsbConnection private constructor(
                     } else {
                         throw IOException("Target rejected ADB public key")
                     }
+                }
+                AdbProtocol.A_CLSE, AdbProtocol.A_OKAY, AdbProtocol.A_WRTE, AdbProtocol.A_SYNC -> {
+                    // Drain stale packets from an interrupted prior session on the same USB interface
+                    if (++stalePacketsSkipped > 4) {
+                        throw IOException("Too many stale ADB packets during handshake")
+                    }
+                    Timber.w("Ignoring stale ADB handshake packet: 0x%08X", pkt.command)
                 }
                 else -> throw IOException("Unexpected ADB handshake packet: 0x%08X".format(pkt.command))
             }
@@ -437,16 +445,28 @@ class AdbUsbConnection private constructor(
             }
             offset += sent
         }
+        val maxPkt = outEndpoint.maxPacketSize
+        if (data.isNotEmpty() && maxPkt > 0 && data.size % maxPkt == 0) {
+            connection.bulkTransfer(outEndpoint, data, 0, 0, IO_TIMEOUT_MS)
+        }
     }
 
     private fun bulkReadExact(length: Int, timeoutMs: Int): ByteArray {
         val result = ByteArray(length)
         var offset = 0
+        var zeroReads = 0
         while (offset < length) {
             val read = connection.bulkTransfer(inEndpoint, result, offset, length - offset, timeoutMs)
             if (read < 0) {
                 throw IOException("USB bulk read timed out or failed")
             }
+            if (read == 0) {
+                if (++zeroReads > 10) {
+                    throw IOException("USB bulk read stalled (zero-length reads)")
+                }
+                continue
+            }
+            zeroReads = 0
             offset += read
         }
         return result

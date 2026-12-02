@@ -113,8 +113,15 @@ class CommandConsoleViewModel @Inject constructor(
 
             val result = when (proto) {
                 ConsoleProtocol.ADB -> {
-                    val clean = cmd.removePrefix("adb ").removePrefix("shell ").trim()
-                    adbManager.runShell(clean)
+                    val trimmed = cmd.trim()
+                    if (trimmed.equals("adb devices", ignoreCase = true) ||
+                        trimmed.equals("devices", ignoreCase = true)
+                    ) {
+                        Result.success(adbManager.formatAdbDevicesStatus())
+                    } else {
+                        val clean = trimmed.removePrefix("adb ").removePrefix("shell ").trim()
+                        adbManager.runShell(clean)
+                    }
                 }
                 ConsoleProtocol.FASTBOOT -> {
                     fastbootManager.runCommand(cmd)
